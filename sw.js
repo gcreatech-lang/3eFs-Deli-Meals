@@ -3,7 +3,7 @@
    Provides offline support and caching for the PWA
    ========================================================================== */
 
-const CACHE_NAME = "3efs-delimeals-v24";
+const CACHE_NAME = "3efs-delimeals-v29";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
@@ -28,7 +28,7 @@ const STATIC_ASSETS = [
   "/supabase-config.js",
   "/supabase-client.js",
   "/manifest.json",
-  "/assets/favicon.svg",
+  "/assets/favicon.svg?v=29",
   "/assets/3efs-kitchen.png",
   "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
   "https://fonts.gstatic.com/",

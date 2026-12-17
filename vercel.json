@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    { "src": "*.html", "use": "@vercel/static-build" },
+    { "src": "*.{js,css,json,xml,txt,svg,jpg,png}", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/assets/(.*)", "headers": { "cache-control": "public, max-age=31536000, immutable" }, "dest": "/assets/$1" },
+    { "src": "/sw.js", "headers": { "service-worker-allowed": "/" }, "dest": "/sw.js" },
+    { "src": "/(.*)\\.(html)$", "dest": "/$1.$2" },
+    { "src": "/(.*)", "dest": "/index.html", "status": 404 }
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
+}

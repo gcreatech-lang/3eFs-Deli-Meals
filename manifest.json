@@ -13,15 +13,15 @@
   "categories": ["food", "restaurant", "shopping"],
   "icons": [
     {
-      "src": "assets/favicon.svg",
+      "src": "assets/favicon.svg?v=29",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
+      "src": "assets/favicon.svg?v=29",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ],
@@ -47,28 +47,28 @@
       "short_name": "Menu",
       "description": "Browse our menu",
       "url": "/menu.html",
-      "icons": [{ "src": "assets/favicon.svg", "sizes": "any" }]
+      "icons": [{ "src": "assets/favicon.svg?v=29", "sizes": "any" }]
     },
     {
       "name": "Reserve",
       "short_name": "Reserve",
       "description": "Reserve a table",
       "url": "/reservations.html",
-      "icons": [{ "src": "assets/favicon.svg", "sizes": "any" }]
+      "icons": [{ "src": "assets/favicon.svg?v=29", "sizes": "any" }]
     },
     {
       "name": "Your Bag",
       "short_name": "Bag",
       "description": "View your shopping bag",
       "url": "/",
-      "icons": [{ "src": "assets/favicon.svg", "sizes": "any" }]
+      "icons": [{ "src": "assets/favicon.svg?v=29", "sizes": "any" }]
     },
     {
       "name": "Your Account",
       "short_name": "Account",
       "description": "Sign in or create a customer account",
       "url": "/account.html",
-      "icons": [{ "src": "assets/favicon.svg", "sizes": "any" }]
+      "icons": [{ "src": "assets/favicon.svg?v=29", "sizes": "any" }]
     }
   ],
   "related_applications": [],
