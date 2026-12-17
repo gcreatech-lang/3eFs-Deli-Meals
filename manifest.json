@@ -1,0 +1,76 @@
+{
+  "name": "3eFs Deli Meals — Fresh foods, made daily",
+  "short_name": "3eFs Deli Meals",
+  "description": "Fresh deli meals made daily in Makutano, Meru. Burgers, sides, drinks and more.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050a30",
+  "theme_color": "#050a30",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["food", "restaurant", "shopping"],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/og-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "3eFs Deli Meals homepage"
+    },
+    {
+      "src": "assets/og-image.jpg",
+      "sizes": "750x1334",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "3eFs Deli Meals mobile view"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Menu",
+      "short_name": "Menu",
+      "description": "Browse our menu",
+      "url": "/menu.html",
+      "icons": [{ "src": "assets/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Reserve",
+      "short_name": "Reserve",
+      "description": "Reserve a table",
+      "url": "/reservations.html",
+      "icons": [{ "src": "assets/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Your Bag",
+      "short_name": "Bag",
+      "description": "View your shopping bag",
+      "url": "/",
+      "icons": [{ "src": "assets/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Your Account",
+      "short_name": "Account",
+      "description": "Sign in or create a customer account",
+      "url": "/account.html",
+      "icons": [{ "src": "assets/favicon.svg", "sizes": "any" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

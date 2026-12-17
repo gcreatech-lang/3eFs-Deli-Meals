@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050a30">
+    <meta name="description" content="Customer account dashboard for 3eFs Deli Meals.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self';">
+    <title>My Dashboard | 3eFs Deli Meals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"><noscript><link rel="stylesheet" href="styles.nojs.css"></noscript>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js" defer></script><script src="supabase-client.js" defer></script><script src="site-nav.js" defer></script><script src="customer-dashboard.js" defer></script><script src="legal-ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement"><p>Good food, right on time.</p><a href="menu.html">See what’s cooking <span aria-hidden="true">↗</span></a></div>
+    <header class="site-header" id="site-top">
+      <a class="wordmark" href="index.html" aria-label="3eFs Deli Meals home"><img src="assets/3efs-deli-meals-logo.jpg" alt="3eFs Deli Meals" width="76" height="76"></a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <details class="nav-menu-dropdown"><summary class="nav-menu-trigger">Menu <svg class="nav-menu-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div class="nav-menu-panel" role="group" aria-label="Menu categories and featured dishes"><a href="menu.html#all">All menu items</a><a href="menu.html#burgers">Burgers</a><a href="menu.html#sides">Sides</a><a href="menu.html#drinks">Drinks</a><div class="nav-menu-divider" aria-hidden="true"></div><p class="nav-menu-label">Featured dishes</p><a class="nav-menu-item" href="menu.html#menu-item-classic">The Classic <span>Burger</span></a><a class="nav-menu-item" href="menu.html#menu-item-hot-honey">Hot Honey Chicken <span>Burger</span></a><a class="nav-menu-item" href="menu.html#menu-item-fries">Golden Hour Fries <span>Side</span></a><a class="nav-menu-item" href="menu.html#menu-item-lemonade">Pink Lemonade <span>Drink</span></a></div>
+        </details>
+        <a href="about.html">Our story</a><a href="visit.html">Hours &amp; location</a><a class="nav-reserve" href="reservations.html">Reserve a table</a><a href="faq.html">FAQs</a><a href="customer-dashboard.html" aria-current="page">My dashboard</a>
+      </nav>
+    </header>
+    <main class="page-main dashboard-main" id="main-content">
+      <header class="dashboard-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> Your 3eFs account</p><h1 class="page-title">Welcome, <em id="customer-name">friend.</em></h1><p class="page-lede" id="customer-email"></p></div><button class="button button-outline" id="signout-button" type="button">Sign out</button></header>
+      <p class="dashboard-status" id="customer-dashboard-status" role="status" aria-live="polite"></p>
+      <section class="dashboard-section" aria-labelledby="profile-title">
+        <div class="dashboard-section-heading"><div><p class="eyebrow">Your details</p><h2 id="profile-title">Profile</h2></div></div>
+        <form class="dashboard-form" id="profile-form">
+          <div class="form-group"><label for="profile-name">Name</label><input id="profile-name" name="display_name" minlength="2" maxlength="100" required></div>
+          <div class="form-group"><label for="profile-phone">Phone</label><input id="profile-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+          <button class="button button-dark" type="submit">Save details</button><p class="dashboard-status" id="profile-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="dashboard-section" aria-labelledby="favorites-title">
+        <div class="dashboard-section-heading"><div><p class="eyebrow">Keep your favourites close</p><h2 id="favorites-title">Saved menu items</h2></div></div>
+        <form class="dashboard-inline-form" id="favorite-form"><label class="sr-only" for="favorite-menu-item">Choose a menu item</label><select id="favorite-menu-item" required><option value="">Choose an available menu item</option></select><button class="button button-outline" type="submit">Save favourite</button></form>
+        <div class="dashboard-list" id="favorites-list" aria-live="polite"></div>
+      </section>
+      <section class="dashboard-section" aria-labelledby="orders-title">
+        <div class="dashboard-section-heading"><div><p class="eyebrow">Your order activity</p><h2 id="orders-title">Order history</h2></div><a class="text-link" href="index.html#menu">Browse menu <span aria-hidden="true">↗</span></a></div>
+        <div class="dashboard-list" id="orders-list" aria-live="polite"></div>
+      </section>
+      <section class="dashboard-section" aria-labelledby="reservations-title">
+        <div class="dashboard-section-heading"><div><p class="eyebrow">Plan a visit</p><h2 id="reservations-title">Your reservations</h2></div></div>
+        <form class="dashboard-form" id="customer-reservation-form">
+          <div class="page-form-row"><div class="form-group"><label for="customer-reservation-date">Date</label><input id="customer-reservation-date" name="reservation_date" type="date" required></div><div class="form-group"><label for="customer-reservation-time">Requested time</label><input id="customer-reservation-time" name="requested_time" type="time" required></div></div>
+          <div class="form-group"><label for="customer-reservation-guests">Guests</label><input id="customer-reservation-guests" name="guest_count" type="number" min="1" value="2" required></div>
+          <div class="form-group"><label for="customer-reservation-notes">Special requests</label><textarea id="customer-reservation-notes" name="notes" maxlength="1000" rows="3"></textarea></div>
+          <button class="button button-dark" type="submit">Send reservation request</button><p class="dashboard-status" id="customer-reservation-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="dashboard-list" id="reservations-list" aria-live="polite"></div>
+      </section>
+      <p class="account-security-note">Reservation requests are not confirmed until the 3eFs team replies. Order totals in account history are stored in USD as the menu's reference currency.</p>
+    </main>
+    <footer class="site-footer"><div class="footer-main">
+      <div class="footer-brand"><a class="wordmark footer-mark" href="index.html" aria-label="3eFs Deli Meals home"><img src="assets/3efs-deli-meals-logo.jpg" alt="3eFs Deli Meals" width="76" height="76"></a><p class="footer-tagline">Made fresh. Eaten happy.</p><p class="footer-description">Good food and a warm welcome in Makutano, Meru.</p></div>
+      <nav class="footer-column" aria-label="Explore 3eFs"><h2>Explore</h2><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">Our story</a><a href="visit.html">Visit us</a><a href="faq.html">FAQs</a></nav>
+      <nav class="footer-column" aria-label="Your account"><h2>Your account</h2><a href="customer-dashboard.html">My dashboard</a><a href="reservations.html">Reservations</a></nav>
+      <address class="footer-column footer-contact" aria-label="Contact 3eFs Deli Meals"><h2>Get in touch</h2><a href="tel:+254769481602">Call +254 769 481 602</a><a href="mailto:hello@3efsdelimeals.com">Email 3eFs</a></address>
+    </div><div class="footer-bottom"><span class="copyright">© <span id="current-year">2026</span> 3eFs Deli Meals</span><nav class="legal-links" aria-label="Legal"><a href="cookies.html">Cookies</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy</a></nav><a class="back-to-top" href="#site-top">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+  </body>
+</html>

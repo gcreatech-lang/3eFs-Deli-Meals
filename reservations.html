@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050a30">
+    <meta name="description" content="Request a table at 3eFs Deli Meals in Makutano, Meru. Our team will confirm your reservation by email.">
+    <link rel="canonical" href="https://3efsdelimeals.com/reservations.html"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'self'; form-action 'self';">
+    <title>Reservations | 3eFs Deli Meals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"><noscript><link rel="stylesheet" href="styles.nojs.css"></noscript><script src="site-nav.js" defer></script><script src="legal-ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement"><p>Good food, right on time.</p><a href="menu.html">See what’s cooking <span aria-hidden="true">↗</span></a></div>
+    <header class="site-header" id="site-top">
+      <a class="wordmark" href="index.html" aria-label="3eFs Deli Meals home"><img src="assets/3efs-deli-meals-logo.jpg" alt="3eFs Deli Meals" width="76" height="76"></a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <details class="nav-menu-dropdown"><summary class="nav-menu-trigger">Menu <svg class="nav-menu-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div class="nav-menu-panel" role="group" aria-label="Menu categories and featured dishes"><a href="menu.html#all">All menu items</a><a href="menu.html#burgers">Burgers</a><a href="menu.html#sides">Sides</a><a href="menu.html#drinks">Drinks</a><div class="nav-menu-divider" aria-hidden="true"></div><p class="nav-menu-label">Featured dishes</p><a class="nav-menu-item" href="menu.html#menu-item-classic">The Classic <span>Burger</span></a><a class="nav-menu-item" href="menu.html#menu-item-hot-honey">Hot Honey Chicken <span>Burger</span></a><a class="nav-menu-item" href="menu.html#menu-item-fries">Golden Hour Fries <span>Side</span></a><a class="nav-menu-item" href="menu.html#menu-item-lemonade">Pink Lemonade <span>Drink</span></a></div>
+        </details>
+        <a href="about.html">Our story</a><a href="visit.html">Hours &amp; location</a><a class="nav-reserve" href="reservations.html" aria-current="page">Reserve a table</a><a href="faq.html">FAQs</a><a href="account.html">Account</a>
+      </nav>
+    </header>
+    <main class="page-main" id="main-content">
+      <header class="page-intro"><p class="eyebrow"><span class="eyebrow-line"></span> Book a table</p><h1 class="page-title">Save a spot for <em>something good.</em></h1><p class="page-lede">Send us a reservation request and our team will reply to confirm availability. Your table is booked only after we confirm.</p></header>
+      <section class="page-form-layout" aria-labelledby="reservation-form-title">
+        <div class="page-form-aside"><p class="eyebrow"><span class="eyebrow-line"></span> A few details</p><h2 id="reservation-form-title">Plan your visit</h2><p>Tell us when you’d like to come by and how many guests to expect. Your email app will open with a ready-to-send request.</p><p>Prefer to talk? <a href="tel:+254769481602">Call +254 769 481 602</a>.</p></div>
+        <form class="page-form" id="page-reservation-form">
+          <div class="form-group"><label for="page-reservation-name">Name</label><input id="page-reservation-name" name="name" autocomplete="name" required minlength="2" placeholder="Your name"></div>
+          <div class="form-group"><label for="page-reservation-email">Email</label><input id="page-reservation-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="page-form-row">
+            <div class="form-group"><label for="page-reservation-date">Date</label><input id="page-reservation-date" name="date" type="date" required></div>
+            <div class="form-group"><label for="page-reservation-time">Requested time</label><input id="page-reservation-time" name="time" type="time" required></div>
+          </div>
+          <div class="form-group"><label for="page-reservation-guests">Guests</label><input id="page-reservation-guests" name="guests" type="number" min="1" required value="2"></div>
+          <div class="form-group"><label for="page-reservation-notes">Special requests</label><textarea id="page-reservation-notes" name="notes" rows="3" placeholder="Allergies, celebrations, seating preferences…"></textarea></div>
+          <button class="button button-dark" type="submit">Prepare reservation email <span aria-hidden="true">↗</span></button>
+          <p class="page-form-status" id="page-reservation-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="footer-main">
+      <div class="footer-brand"><a class="wordmark footer-mark" href="index.html" aria-label="3eFs Deli Meals home"><img src="assets/3efs-deli-meals-logo.jpg" alt="3eFs Deli Meals" width="76" height="76"></a><p class="footer-tagline">Made fresh. Eaten happy.</p><p class="footer-description">Good food and a warm welcome in Makutano, Meru.</p></div>
+      <nav class="footer-column" aria-label="Explore 3eFs"><h2>Explore</h2><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">Our story</a><a href="visit.html">Visit us</a><a href="faq.html">FAQs</a><a href="account.html">Account</a></nav>
+      <nav class="footer-column" aria-label="Reservation information"><h2>Reservations</h2><a href="#main-content">Request a table</a><a href="visit.html">Opening hours</a></nav>
+      <address class="footer-column footer-contact" aria-label="Contact 3eFs Deli Meals"><h2>Visit or contact</h2><a href="https://www.google.com/maps/search/?api=1&amp;query=Makutano%2C%20Meru%2C%20Kenya" target="_blank" rel="noopener noreferrer">Get directions</a><a href="tel:+254769481602">Call +254 769 481 602</a><a href="mailto:hello@3efsdelimeals.com">Email 3eFs</a></address>
+    </div><div class="footer-bottom"><span class="copyright">© <span id="current-year">2026</span> 3eFs Deli Meals</span><nav class="legal-links" aria-label="Legal"><a href="cookies.html">Cookies</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy</a></nav><a class="back-to-top" href="#site-top">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+  </body>
+</html>

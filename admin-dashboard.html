@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050a30">
+    <meta name="description" content="Restricted super-admin dashboard for 3eFs Deli Meals.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self';">
+    <title>Super Admin Dashboard | 3eFs Deli Meals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"><noscript><link rel="stylesheet" href="styles.nojs.css"></noscript>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js" defer></script><script src="supabase-client.js" defer></script><script src="site-nav.js" defer></script><script src="admin-dashboard.js" defer></script><script src="legal-ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement"><p>3eFs Deli Meals operations</p><a href="index.html">View public site <span aria-hidden="true">↗</span></a></div>
+    <header class="site-header" id="site-top">
+      <a class="wordmark" href="index.html" aria-label="3eFs Deli Meals home"><img src="assets/3efs-deli-meals-logo.jpg" alt="3eFs Deli Meals" width="76" height="76"></a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation"><a href="index.html">Public site</a><a href="admin-dashboard.html" aria-current="page">Admin dashboard</a><a href="account.html">Account</a></nav>
+    </header>
+    <main class="page-main dashboard-main" id="main-content">
+      <header class="dashboard-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> Restricted access</p><h1 class="page-title">Operations <em>overview.</em></h1><p class="page-lede" id="admin-email"></p></div><button class="button button-outline" id="admin-signout-button" type="button">Sign out</button></header>
+      <p class="dashboard-status" id="admin-dashboard-status" role="status" aria-live="polite"></p>
+      <section class="admin-stat-grid" aria-label="Business overview">
+        <article class="admin-stat-card"><span>Customers</span><strong id="stat-customers">—</strong></article>
+        <article class="admin-stat-card"><span>Orders</span><strong id="stat-orders">—</strong></article>
+        <article class="admin-stat-card"><span>Reservations</span><strong id="stat-reservations">—</strong></article>
+        <article class="admin-stat-card"><span>Available menu items</span><strong id="stat-menu-items">—</strong></article>
+      </section>
+      <section class="dashboard-section" aria-labelledby="admin-orders-title">
+        <div class="dashboard-section-heading"><div><p class="eyebrow">Service queue</p><h2 id="admin-orders-title">Orders</h2></div><button class="button button-outline dashboard-refresh" type="button" data-refresh="orders">Refresh</button></div>
+        <div class="dashboard-table-wrap"><table class="dashboard-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total (USD)</th><th>Status</th></tr></thead><tbody id="admin-orders-body"></tbody></table></div>
+      </section>
+      <section class="dashboard-section" aria-labelledby="admin-reservations-title">
+        <div class="dashboard-section-heading"><div><p class="eyebrow">Guest requests</p><h2 id="admin-reservations-title">Reservations</h2></div><button class="button button-outline dashboard-refresh" type="button" data-refresh="reservations">Refresh</button></div>
+        <div class="dashboard-table-wrap"><table class="dashboard-table"><thead><tr><th>Guest</th><th>Date &amp; time</th><th>Party</th><th>Notes</th><th>Status</th></tr></thead><tbody id="admin-reservations-body"></tbody></table></div>
+      </section>
+      <section class="dashboard-section" aria-labelledby="admin-customers-title">
+        <div class="dashboard-section-heading"><div><p class="eyebrow">Account directory</p><h2 id="admin-customers-title">Customers</h2></div><button class="button button-outline dashboard-refresh" type="button" data-refresh="customers">Refresh</button></div>
+        <div class="dashboard-table-wrap"><table class="dashboard-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Access</th><th>Joined</th></tr></thead><tbody id="admin-customers-body"></tbody></table></div>
+      </section>
+      <p class="account-security-note">Roles are provisioned in the Supabase SQL Editor. This browser dashboard never grants or edits administrator privileges.</p>
+    </main>
+    <footer class="site-footer"><div class="footer-main">
+      <div class="footer-brand"><a class="wordmark footer-mark" href="index.html" aria-label="3eFs Deli Meals home"><img src="assets/3efs-deli-meals-logo.jpg" alt="3eFs Deli Meals" width="76" height="76"></a><p class="footer-tagline">Made fresh. Eaten happy.</p><p class="footer-description">Secure tools for 3eFs Deli Meals.</p></div>
+      <nav class="footer-column" aria-label="Admin pages"><h2>Operations</h2><a href="#admin-orders-title">Orders</a><a href="#admin-reservations-title">Reservations</a><a href="#admin-customers-title">Customers</a></nav>
+      <nav class="footer-column" aria-label="Public pages"><h2>Public site</h2><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="visit.html">Visit us</a></nav>
+      <address class="footer-column footer-contact" aria-label="Contact 3eFs Deli Meals"><h2>Support</h2><a href="mailto:hello@3efsdelimeals.com">Email 3eFs</a><a href="tel:+254769481602">Call +254 769 481 602</a></address>
+    </div><div class="footer-bottom"><span class="copyright">© <span id="current-year">2026</span> 3eFs Deli Meals</span><nav class="legal-links" aria-label="Legal"><a href="cookies.html">Cookies</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy</a></nav><a class="back-to-top" href="#site-top">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+  </body>
+</html>

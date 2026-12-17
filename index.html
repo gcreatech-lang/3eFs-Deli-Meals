@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050a30">
+    <meta name="description" content="Fresh deli meals made daily in Makutano, Meru. Burgers, sides, drinks and more — order online or visit us at 3eFs Deli Meals.">
+    <meta name="author" content="3eFs Deli Meals">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://3efsdelimeals.com/">
+    <link rel="shortcut icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://3efsdelimeals.com/">
+    <meta property="og:title" content="3eFs Deli Meals — Fresh foods, made daily">
+    <meta property="og:description" content="Get fresh foods to make you feel good. Burgers, sides, drinks and more in Makutano, Meru.">
+    <meta property="og:image" content="assets/og-image.jpg">
+    <meta property="og:site_name" content="3eFs Deli Meals">
+    <meta property="og:locale" content="en_KE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@3efsdelimeals">
+    <meta name="twitter:creator" content="@3efsdelimeals">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://images.unsplash.com; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://open.er-api.com https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <title>3eFs Deli Meals — Get fresh foods to make you feel good</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <noscript><link rel="stylesheet" href="styles.nojs.css"></noscript>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="legal-ui.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-definitions" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="three-forks-star" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+          <path d="M50 52V32M43 25V10M50 25V7M57 25V10M43 19c0 8 3 12 7 13 4-1 7-5 7-13"/>
+          <path d="M50 52V32M43 25V10M50 25V7M57 25V10M43 19c0 8 3 12 7 13 4-1 7-5 7-13" transform="rotate(120 50 50)"/>
+          <path d="M50 52V32M43 25V10M50 25V7M57 25V10M43 19c0 8 3 12 7 13 4-1 7-5 7-13" transform="rotate(240 50 50)"/>
+        </g>
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polyline points="12 6 12 12 16 14" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-location" viewBox="0 0 24 24">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-phone-legacy" viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.8 19.8 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 0 7h-1a2 2 0 0 1-2 2.27A12.8 12.8 0 0 0 7 16.92v3a2 2 0 0 1 2 2 2 2 0 0 1 2-2v-1a2 2 0 0 1 2-2 2 2 0 0 1 2 2v1a2 2 0 0 1 2 2c1.11 0 2-.9 2-2v-0.9a2 2 0 0 1 2-2 2 2 0 0 1 2-2v-2.92c0-1.11 0.9-2 2-2" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.62a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6 6l1.25-1.25a2 2 0 0 1 2.11-.45c.84.29 1.72.5 2.62.62A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="M12 17.27L18.18 25.1l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 25.1z" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement" aria-live="polite">
+      <p>Good food, right on time.</p>
+      <a href="#menu">See what’s cooking <span aria-hidden="true">↗</span></a>
+    </div>
+    <header class="site-header" id="site-top">
+      <a class="wordmark" href="#site-top" aria-label="3eFs Deli Meals home">
+        <img src="assets/3efs-deli-meals-logo.jpg" alt="3eFs Deli Meals" width="76" height="76" loading="eager">
+      </a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <details class="nav-menu-dropdown" data-nav-section="menu">
+          <summary class="nav-menu-trigger">Menu <svg class="nav-menu-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div class="nav-menu-panel" role="group" aria-label="Menu categories and featured dishes">
+            <a href="menu.html#all" data-menu-category="all">All menu items</a>
+            <a href="menu.html#burgers" data-menu-category="burgers">Burgers</a>
+            <a href="menu.html#sides" data-menu-category="sides">Sides</a>
+            <a href="menu.html#drinks" data-menu-category="drinks">Drinks</a>
+            <div class="nav-menu-divider" aria-hidden="true"></div>
+            <p class="nav-menu-label">Featured dishes</p>
+            <a class="nav-menu-item" href="menu.html#menu-item-classic" data-menu-category="burgers">The Classic <span>Burger</span></a>
+            <a class="nav-menu-item" href="menu.html#menu-item-hot-honey" data-menu-category="burgers">Hot Honey Chicken <span>Burger</span></a>
+            <a class="nav-menu-item" href="menu.html#menu-item-fries" data-menu-category="sides">Golden Hour Fries <span>Side</span></a>
+            <a class="nav-menu-item" href="menu.html#menu-item-lemonade" data-menu-category="drinks">Pink Lemonade <span>Drink</span></a>
+          </div>
+        </details>
+        <a href="about.html" data-nav-section="story">Our story</a>
+        <a href="visit.html" data-nav-section="hours">Hours &amp; location</a>
+        <a class="nav-reserve" href="reservations.html" data-nav-section="reserve">Reserve a table</a>
+        <a href="faq.html">FAQs</a>
+        <a href="account.html">Account</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" type="button" aria-label="Search menu" aria-controls="menu-search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button class="bag-button" type="button" aria-label="Open your bag" aria-haspopup="dialog" aria-expanded="false">
+          <span>Your bag</span>
+          <span class="bag-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A little more delicious</p>
+          <h1 id="hero-title">Get <span>fresh</span><br>foods to<br>make you<br>feel good.</h1>
+          <p class="hero-intro">Big flavour, made fresh and served without the fuss. Your next favourite is closer than you think.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#menu">Explore the menu <span aria-hidden="true">↘</span></a>
+            <span class="hero-note">Freshly made. Happily eaten.</span>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <span>MADE FRESH</span><svg class="stamp-star fork-mark" viewBox="0 0 100 100"><use href="#three-forks-star"></use></svg><span>EVERY DAY</span>
+          </div>
+        </div>
+        <div class="hero-visual" role="region" aria-label="Featured fast food" aria-roledescription="carousel">
+          <div class="hero-slides" id="hero-slides">
+            <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 12" aria-hidden="false" data-caption="THE ONE THAT STARTS IT ALL">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=85" alt="Juicy cheeseburger stacked with fresh lettuce, tomato, and melted cheese" fetchpriority="high" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 12" aria-hidden="true" data-caption="PIZZA, FRESH FROM THE OVEN">
+              <img data-src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=85" alt="Freshly baked pizza topped with bubbling cheese and colorful toppings" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 12" aria-hidden="true" data-caption="GOLDEN, CRISPY, GONE FAST">
+              <img data-src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1400&q=85" alt="A generous serving of golden, perfectly seasoned french fries" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 12" aria-hidden="true" data-caption="DOUBLE THE CHEESE, DOUBLE THE JOY">
+              <img data-src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=85" alt="Double cheeseburger with melted cheddar and a toasted bun" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 of 12" aria-hidden="true" data-caption="STACKED WITH THE GOOD STUFF">
+              <img data-src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1400&q=85" alt="Fresh deli sandwich layered with vegetables and savory fillings" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="6 of 12" aria-hidden="true" data-caption="CRUNCH INTO SOMETHING GOOD">
+              <img data-src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1400&q=85" alt="Crispy fried chicken with a crunchy golden coating" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="7 of 12" aria-hidden="true" data-caption="A LITTLE TACO-SHOP MAGIC">
+              <img data-src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1400&q=85" alt="Colorful street tacos topped with fresh salsa and herbs" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="8 of 12" aria-hidden="true" data-caption="THE CLASSIC, DONE RIGHT">
+              <img data-src="https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=1400&q=85" alt="Loaded hot dog in a toasted bun with savory toppings" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="9 of 12" aria-hidden="true" data-caption="SAVE ROOM FOR SOMETHING SWEET">
+              <img data-src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1400&q=85" alt="Freshly glazed doughnuts with a soft, pillowy texture" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="10 of 12" aria-hidden="true" data-caption="A TWIRL OF COMFORT">
+              <img data-src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1400&q=85" alt="A delicious bowl of pasta tossed with fresh herbs and sauce" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="11 of 12" aria-hidden="true" data-caption="WINGS WORTH GETTING MESSY FOR">
+              <img data-src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=1400&q=85" alt="Sticky, golden chicken wings ready to share" loading="lazy" decoding="async">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="12 of 12" aria-hidden="true" data-caption="CRUNCHY, JUICY, CAN'T-MISS">
+              <img data-src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=1400&q=85" alt="Crispy chicken burger layered with fresh lettuce" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="hero-image-label"><span class="label-dot"></span><span class="hero-image-caption">THE ONE THAT STARTS IT ALL</span></div>
+          <div class="hero-food-tag"><span>Made for</span><strong>the good<br>part of your day.</strong><span class="tag-arrow" aria-hidden="true">↗</span></div>
+          <div class="hero-carousel-controls" role="group" aria-label="Carousel controls" hidden>
+            <button class="hero-carousel-button" type="button" data-carousel-action="previous" aria-label="Previous featured food" aria-controls="hero-slides">&#8592;</button>
+            <div class="hero-carousel-indicators" role="group" aria-label="Choose a featured food photo">
+              <button class="hero-carousel-indicator is-active" type="button" data-slide="0" aria-label="Show photo 1 of 12" aria-current="true" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="1" aria-label="Show photo 2 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="2" aria-label="Show photo 3 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="3" aria-label="Show photo 4 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="4" aria-label="Show photo 5 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="5" aria-label="Show photo 6 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="6" aria-label="Show photo 7 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="7" aria-label="Show photo 8 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="8" aria-label="Show photo 9 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="9" aria-label="Show photo 10 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="10" aria-label="Show photo 11 of 12" aria-controls="hero-slides"></button>
+              <button class="hero-carousel-indicator" type="button" data-slide="11" aria-label="Show photo 12 of 12" aria-controls="hero-slides"></button>
+            </div>
+            <button class="hero-carousel-button" type="button" data-carousel-action="next" aria-label="Next featured food" aria-controls="hero-slides">&#8594;</button>
+            <button class="hero-carousel-button hero-carousel-toggle" type="button" data-carousel-action="toggle" aria-label="Pause automatic slide rotation" aria-pressed="false">&#8545;</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Our promise">
+        <div class="ticker-track" aria-hidden="true">
+          <span>Fresh, never fussy</span><svg class="ticker-fork-mark fork-mark" viewBox="0 0 100 100"><use href="#three-forks-star"></use></svg><span>Good food, good mood</span><svg class="ticker-fork-mark fork-mark" viewBox="0 0 100 100"><use href="#three-forks-star"></use></svg><span>Made with a little extra love</span><svg class="ticker-fork-mark fork-mark" viewBox="0 0 100 100"><use href="#three-forks-star"></use></svg><span>Fresh, never fussy</span><svg class="ticker-fork-mark fork-mark" viewBox="0 0 100 100"><use href="#three-forks-star"></use></svg><span>Good food, good mood</span><svg class="ticker-fork-mark fork-mark" viewBox="0 0 100 100"><use href="#three-forks-star"></use></svg>
+        </div>
+      </section>
+
+      <section class="menu-section section-wrap" id="menu">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> The good stuff</p>
+            <h2>Meet your <em>new regular.</em></h2>
+          </div>
+          <p class="section-aside">Made fresh, full of flavour,<br>and always worth the detour.</p>
+        </div>
+        <div class="menu-tools">
+          <div class="menu-tabs" role="group" aria-label="Filter menu">
+            <button class="menu-tab is-active" type="button" data-category="all" aria-pressed="true">All the good stuff</button>
+            <button class="menu-tab" type="button" data-category="burgers" aria-pressed="false">Burgers</button>
+            <button class="menu-tab" type="button" data-category="sides" aria-pressed="false">Sides</button>
+            <button class="menu-tab" type="button" data-category="drinks" aria-pressed="false">Drinks</button>
+          </div>
+          <div class="currency-picker">
+            <label for="currency-select">Currency</label>
+            <select id="currency-select" class="currency-select" aria-describedby="currency-status" disabled>
+              <option value="auto" selected>Auto — region</option>
+              <option value="KES">KES</option>
+              <option value="USD">USD</option>
+              <option value="TZS">TZS</option>
+              <option value="UGX">UGX</option>
+              <option value="RWF">RWF</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="CAD">CAD</option>
+              <option value="AUD">AUD</option>
+              <option value="NZD">NZD</option>
+              <option value="INR">INR</option>
+              <option value="NGN">NGN</option>
+              <option value="ZAR">ZAR</option>
+              <option value="AED">AED</option>
+            </select>
+            <span class="currency-status" id="currency-status" role="status" aria-live="polite">Loading exchange rates…</span>
+            <span class="currency-source">Daily reference rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a></span>
+          </div>
+          <label class="menu-search" id="menu-search" hidden>
+            <span class="sr-only">Search menu</span>
+            <input type="search" id="menu-search-input" placeholder="Find something good…" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="search-close" type="button" aria-label="Close search">×</button>
+          </label>
+        </div>
+        <p class="menu-results" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="menu-grid">
+          <article class="menu-card reveal" id="menu-item-classic" data-category="burgers" data-name="the classic burger">
+            <div class="food-image image-coral"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80" alt="The Classic burger with cheese and fresh lettuce" loading="lazy"><span class="card-badge">A crowd favourite</span><button class="favorite-button" type="button" aria-label="Add The Classic to favorites" data-id="classic" aria-pressed="false"><svg><use href="#icon-heart"></use></svg></button><button class="add-button" type="button" aria-label="Add The Classic to your bag" data-id="classic" data-name="The Classic" data-price="12.5" data-image="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80">+</button></div>
+            <div class="card-info"><div><h3>The Classic</h3><p>Beef patty, aged cheddar, all the right things.</p></div><strong>$12.50</strong></div>
+          </article>
+          <article class="menu-card reveal" id="menu-item-hot-honey" data-category="burgers" data-name="hot honey chicken">
+            <div class="food-image image-yellow"><img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80" alt="Crispy chicken burger with lettuce" loading="lazy"><span class="card-badge">A little kick</span><button class="favorite-button" type="button" aria-label="Add Hot Honey Chicken to favorites" data-id="hot-honey" aria-pressed="false"><svg><use href="#icon-heart"></use></svg></button><button class="add-button" type="button" aria-label="Add Hot Honey Chicken to your bag" data-id="hot-honey" data-name="Hot Honey Chicken" data-price="13.5" data-image="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80">+</button></div>
+            <div class="card-info"><div><h3>Hot Honey Chicken</h3><p>Crispy chicken, hot honey, cool slaw.</p></div><strong>$13.50</strong></div>
+          </article>
+          <article class="menu-card reveal" id="menu-item-fries" data-category="sides" data-name="golden hour fries">
+            <div class="food-image image-green"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80" alt="A generous serving of golden french fries" loading="lazy"><span class="card-badge">Can't share these</span><button class="favorite-button" type="button" aria-label="Add Golden Hour Fries to favorites" data-id="fries" aria-pressed="false"><svg><use href="#icon-heart"></use></svg></button><button class="add-button" type="button" aria-label="Add Golden Hour Fries to your bag" data-id="fries" data-name="Golden Hour Fries" data-price="5" data-image="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80">+</button></div>
+            <div class="card-info"><div><h3>Golden Hour Fries</h3><p>Hot, golden, with our house seasoning.</p></div><strong>$5.00</strong></div>
+          </article>
+          <article class="menu-card reveal" id="menu-item-lemonade" data-category="drinks" data-name="pink lemonade">
+            <div class="food-image image-pink"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=80" alt="Refreshing pink lemonade with citrus" loading="lazy"><span class="card-badge">Cool &amp; zippy</span><button class="favorite-button" type="button" aria-label="Add Pink Lemonade to favorites" data-id="lemonade" aria-pressed="false"><svg><use href="#icon-heart"></use></svg></button><button class="add-button" type="button" aria-label="Add Pink Lemonade to your bag" data-id="lemonade" data-name="Pink Lemonade" data-price="4" data-image="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=400&q=80">+</button></div>
+            <div class="card-info"><div><h3>Pink Lemonade</h3><p>Real lemons, a little blush, lots of ice.</p></div><strong>$4.00</strong></div>
+          </article>
+        </div>
+        <p class="no-results" hidden>Nothing on the menu by that name. Try another?</p>
+        <p class="menu-footnote">Good things are made to order. Please let our team know about any allergies.</p>
+      </section>
+
+      <section class="order-guide section-wrap" aria-labelledby="order-guide-title">
+        <div class="order-guide-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> A good order, made easy</p>
+            <h2 id="order-guide-title">From menu to <em>meal time.</em></h2>
+          </div>
+          <p>Pick what you love. Your bag keeps the details tidy, so ordering stays the easy part.</p>
+        </div>
+        <ol class="order-steps">
+          <li>
+            <span class="order-step-number" aria-hidden="true">01</span>
+            <h3>Build your bag</h3>
+            <p>Add your favourites from the menu, then adjust quantities whenever you like.</p>
+          </li>
+          <li>
+            <span class="order-step-number" aria-hidden="true">02</span>
+            <h3>Choose your style</h3>
+            <p>Select pickup or delivery. The delivery fee and full total are shown upfront.</p>
+          </li>
+          <li>
+            <span class="order-step-number" aria-hidden="true">03</span>
+            <h3>Send, then we confirm</h3>
+            <p>Your order opens in WhatsApp. Send it and our team will confirm the details.</p>
+          </li>
+        </ol>
+        <div class="order-guide-action">
+          <button class="button button-dark" type="button" data-open-bag aria-controls="cart-drawer">Review your bag <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-image reveal">
+          <img src="assets/3efs-kitchen.png" alt="Staff preparing food at a clean, modern fast-food counter with stainless-steel cooking equipment" loading="lazy">
+          <div class="story-image-note"><span class="note-mark">3eFs</span><span>COME AS YOU ARE.<br>LEAVE A LITTLE HAPPIER.</span></div>
+        </div>
+        <div class="story-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Our kind of good</p>
+          <h2>There’s good food.<br>Then there’s <em>your place.</em></h2>
+          <p>We’re here for the quick lunch that turns into a catch-up, the fries you said you’d share, and the burger you’ll be thinking about tomorrow.</p>
+          <p>Fresh ingredients. Proper portions. A warm welcome every time. That’s the 3eFs way.</p>
+          <a class="text-link" href="#visit">Come say hello <span aria-hidden="true">↗</span></a>
+          <span class="story-doodle" aria-hidden="true">good<br>things<br>inside <b>↘</b></span>
+        </div>
+      </section>
+
+      <section class="food-quote" aria-label="A thought on food">
+        <svg class="quote-fork-mark fork-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#three-forks-star"></use></svg>
+        <blockquote class="reveal">
+          <p>“Let thy food be thy medicine and thy medicine be thy food.”</p>
+          <footer>
+            <cite>Hippocrates of Kos</cite>
+          </footer>
+        </blockquote>
+      </section>
+
+      <section class="hours-section section-wrap" id="hours" aria-labelledby="hours-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> When we’re open</p>
+            <h2 id="hours-title">Hours &amp; location</h2>
+          </div>
+          <p class="section-aside">Drop in or call ahead — we’d love to see you.</p>
+        </div>
+        <div class="hours-grid reveal">
+          <div class="hours-card">
+            <svg aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg>
+            <div>
+              <h3>Opening hours</h3>
+              <p><strong>Monday–Saturday:</strong> 8:00 AM – 7:00 PM</p>
+              <p><strong>Sunday:</strong> 2:00 PM – 7:00 AM</p>
+            </div>
+          </div>
+          <div class="hours-card">
+            <svg aria-hidden="true" focusable="false"><use href="#icon-location"></use></svg>
+            <div>
+              <h3>Location</h3>
+              <p>Makutano, Meru</p>
+              <p>Kenya</p>
+            </div>
+          </div>
+          <div class="hours-card">
+            <svg aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg>
+            <div>
+              <h3>Call us</h3>
+              <p><a href="tel:+254769481602">+254 769 481 602</a></p>
+            </div>
+          </div>
+          <div class="hours-card">
+            <svg aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>
+            <div>
+              <h3>Email us</h3>
+              <p><a href="mailto:hello@3efsdelimeals.com">hello@3efsdelimeals.com</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reserve-section section-wrap" id="reserve" aria-labelledby="reserve-title">
+        <div class="reserve-inner reveal">
+          <div class="reserve-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Book a table</p>
+            <h2 id="reserve-title">Reserve your spot</h2>
+            <p>Send a reservation request and we’ll confirm availability by email. Your table is booked only after we reply.</p>
+          </div>
+          <form class="reserve-form" id="reserve-form" novalidate>
+            <div class="form-group">
+              <label for="reserve-name">Name</label>
+              <input type="text" id="reserve-name" name="name" required minlength="2" placeholder="Your name">
+              <span class="error-message" id="reserve-name-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="reserve-email">Email</label>
+              <input type="email" id="reserve-email" name="email" required placeholder="you@example.com">
+              <span class="error-message" id="reserve-email-error"></span>
+            </div>
+            <div class="form-group date-entry-group">
+              <span class="date-field-label" id="reserve-date-label">Date</span>
+              <div class="date-entry-options" role="radiogroup" aria-labelledby="reserve-date-label">
+                <label><input type="radio" name="date-entry-mode" value="calendar" checked> Choose from calendar</label>
+                <label><input type="radio" name="date-entry-mode" value="typed"> Type a date</label>
+              </div>
+              <div class="date-input-control" id="calendar-date-control">
+                <label class="sr-only" for="reserve-date-picker">Choose reservation date</label>
+                <input type="date" id="reserve-date-picker" required aria-describedby="date-entry-hint reserve-date-error">
+              </div>
+              <div class="date-input-control" id="typed-date-control" hidden>
+                <label for="reserve-date-text">Type date (DD/MM/YYYY)</label>
+                <input type="text" id="reserve-date-text" inputmode="text" autocomplete="off" placeholder="DD/MM/YYYY" aria-describedby="date-entry-hint reserve-date-error" disabled>
+              </div>
+              <input type="hidden" id="reserve-date" name="date">
+              <p class="date-entry-hint" id="date-entry-hint">Pick a date or enter it as day/month/year.</p>
+              <span class="error-message" id="reserve-date-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="reserve-time">Time</label>
+              <input type="time" id="reserve-time" name="time" required min="11:00" max="22:00">
+              <span class="error-message" id="reserve-time-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="reserve-guests">Guests</label>
+              <select id="reserve-guests" name="guests" required>
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6+">6+ guests</option>
+              </select>
+              <span class="error-message" id="reserve-guests-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="reserve-message">Special requests</label>
+              <textarea id="reserve-message" name="message" rows="3" placeholder="Allergies, celebrations, seating preferences…"></textarea>
+            </div>
+            <button type="submit" class="button button-dark button-block">Request a reservation</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="newsletter-section reveal">
+        <div class="newsletter-card">
+          <div class="newsletter-copy">
+            <h2>Stay in the loop</h2>
+            <p>Send us your email to request menu news and special offers. Your email app will open so you can confirm.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="form-group">
+              <label for="newsletter-email">Email address</label>
+              <input type="email" id="newsletter-email" name="email" required placeholder="you@example.com">
+              <span class="error-message" id="newsletter-email-error"></span>
+            </div>
+              <button type="submit" class="button button-dark">Request email updates</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="visit-section section-wrap" id="visit">
+        <div class="visit-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Makutano, Meru</p>
+          <h2>Find us in<br><em>Makutano, Meru.</em></h2>
+        </div>
+        <div class="visit-details">
+          <div><span class="detail-label">Location</span><p>Makutano, Meru</p></div>
+          <div><span class="detail-label">Opening hours</span><p>Please call to confirm.</p></div>
+          <div><span class="detail-label">Call us</span><p><a class="phone-link" href="tel:+254769481602">+254 769 481 602</a></p></div>
+          <a class="button button-light" href="#menu">Pick your favourite <span aria-hidden="true">↗</span></a>
+        </div>
+        <svg class="visit-forks fork-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#three-forks-star"></use></svg>
+      </section>
+
+      <section class="testimonials-section section-wrap" id="testimonials" aria-labelledby="testimonials-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> What they’re saying</p>
+            <h2 id="testimonials-title">Loved by the neighbourhood</h2>
+          </div>
+          <p class="section-aside">Real stories from real regulars.</p>
+        </div>
+        <div class="testimonial-grid reveal">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 star rating">★★★★★</div>
+            <p class="testimonial-body">“The best burger in Meru. Fresh, juicy, and always consistent. Hot honey chicken is my go-to.”</p>
+            <p class="testimonial-author">— James K., Makutano</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 star rating">★★★★★</div>
+            <p class="testimonial-body">“Golden hour fries are dangerously good. The staff are warm and the place feels like home.”</p>
+            <p class="testimonial-author">— Sarah N., Meru</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 star rating">★★★★★</div>
+            <p class="testimonial-body">“Great coffee, great vibes, and the lemonade is refreshingly zippy. Will be back tomorrow.”</p>
+            <p class="testimonial-author">— David M., Nkubu</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="wordmark footer-mark" href="#site-top" aria-label="3eFs Deli Meals home"><img src="assets/3efs-deli-meals-logo.jpg" alt="3eFs Deli Meals" width="76" height="76"></a>
+          <p class="footer-tagline">Made fresh. Eaten happy.</p>
+          <p class="footer-description">Good food and a warm welcome, right here in Makutano, Meru.</p>
+          <a class="footer-newsletter-link" href="#newsletter-email">Get fresh updates <span aria-hidden="true">↗</span></a>
+        </div>
+        <nav class="footer-column" aria-label="Explore 3eFs">
+          <h2>Explore</h2>
+          <a href="index.html">Home</a>
+          <a href="about.html">Our story</a>
+          <a href="visit.html">Hours &amp; location</a>
+          <a href="reservations.html">Reserve a table</a>
+          <a href="#testimonials">Neighbourhood favourites</a>
+          <a href="faq.html">FAQs</a>
+          <a href="account.html">Account</a>
+        </nav>
+        <nav class="footer-column" aria-label="Browse menu categories">
+          <h2>Pick a craving</h2>
+          <a href="menu.html#all" data-menu-category="all">All menu items</a>
+          <a href="menu.html#burgers" data-menu-category="burgers">Burgers</a>
+          <a href="menu.html#sides" data-menu-category="sides">Sides</a>
+          <a href="menu.html#drinks" data-menu-category="drinks">Drinks</a>
+        </nav>
+        <address class="footer-column footer-contact" aria-label="Contact 3eFs Deli Meals">
+          <h2>Visit or contact</h2>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Makutano%2C%20Meru%2C%20Kenya" target="_blank" rel="noopener noreferrer">Get directions: Makutano, Meru</a>
+          <a href="tel:+254769481602">Call +254 769 481 602</a>
+          <a href="mailto:hello@3efsdelimeals.com">Email 3eFs</a>
+          <p><span>Opening hours</span>Please call to confirm.</p>
+          <a class="footer-order-link" href="menu.html">Build your order <span aria-hidden="true">↗</span></a>
+        </address>
+      </div>
+      <div class="footer-bottom">
+        <span class="copyright">© <span id="current-year">2026</span> 3eFs Deli Meals</span>
+        <p>Fresh food, good mood.</p>
+        <nav class="legal-links" aria-label="Legal"><a href="cookies.html">Cookies</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy</a></nav>
+        <a class="back-to-top" href="#site-top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Your bag" aria-modal="true" role="dialog" aria-hidden="true">
+      <div class="drawer-heading">
+        <div>
+          <p class="eyebrow">Good choices</p>
+          <h2>Your bag <span class="drawer-count">(0)</span></h2>
+        </div>
+        <button class="drawer-close" type="button" aria-label="Close bag">×</button>
+      </div>
+      <div class="cart-mode">
+        <label class="mode-toggle">
+          <span class="mode-label">Pickup</span>
+          <span class="mode-switch-wrap">
+            <input type="checkbox" id="cart-mode-pickup" class="mode-switch">
+            <span class="mode-slider" aria-hidden="true"><span class="mode-thumb"></span></span>
+          </span>
+          <span class="mode-label">Delivery</span>
+        </label>
+        <div class="mode-fee" id="cart-mode-fee" hidden>Delivery fee: <strong id="cart-mode-fee-amount">$0.00</strong></div>
+      </div>
+      <div class="cart-items"></div>
+      <div class="cart-empty"><svg class="empty-star fork-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#three-forks-star"></use></svg><p>Your bag’s looking a little lonely.</p><a class="text-link" href="#menu">Let’s fix that <span aria-hidden="true">↗</span></a></div>
+      <div class="cart-footer" hidden>
+        <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal-value">$0.00</strong></div>
+        <div class="cart-fee-row" hidden><span>Delivery fee</span><strong id="cart-delivery-fee-value">$0.00</strong></div>
+        <div class="cart-total-row"><span>Total</span><strong id="cart-total-value">$0.00</strong></div>
+        <p id="cart-order-note">Your order opens in WhatsApp, where you can confirm pickup or delivery details.</p>
+        <a class="button button-dark checkout-button" href="https://wa.me/254769481602" target="_blank" rel="noopener noreferrer" aria-label="Continue to WhatsApp to place your order">Order on WhatsApp <span aria-hidden="true">↗</span></a>
+        <button class="button button-outline clear-cart" type="button" id="clear-cart-button" hidden>Clear bag</button>
+      </div>
+    </aside>
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "3eFs Deli Meals",
+      "image": "https://3efsdelimeals.com/assets/og-image.jpg",
+      "description": "Fresh deli meals made daily in Makutano, Meru. Burgers, sides, drinks and more.",
+      "servesCuisine": ["American", "Deli", "Fast Casual"],
+      "priceRange": "$",
+      "telephone": "+254769481602",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Makutano",
+        "addressLocality": "Meru",
+        "addressCountry": "KE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 0.05,
+        "longitude": 37.65
+      },
+      "openingHours": [
+        "Mo-Th 11:00-22:00",
+        "Fr-Sa 11:00-23:00",
+        "Su 12:00-21:00"
+      ],
+      "hasMenu": "https://3efsdelimeals.com/#menu",
+      "acceptsReservations": true,
+      "currencyAccepted": "KES",
+      "paymentAccepted": ["Cash", "Credit Card", "Mobile Money"],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "32"
+      }
+    }
+    </script>
+  </body>
+</html>

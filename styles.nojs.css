@@ -1,0 +1,15 @@
+/* No-JS fallback styles — basic layout when JavaScript is unavailable */
+.reveal { opacity: 1 !important; transform: none !important; }
+.menu-search { display: block !important; }
+.cart-drawer { position: static !important; transform: none !important; width: auto !important; height: auto !important; box-shadow: none !important; padding: 20px !important; border: 1px solid var(--line); margin-top: 20px; }
+.drawer-backdrop { display: none !important; }
+.cart-mode { display: none !important; }
+.no-js .reveal { display: block !important; }
+.no-js .mobile-menu-toggle { display: none !important; }
+@media (max-width: 760px) {
+  .no-js .site-header { height: auto; min-height: 70px; flex-wrap: wrap; }
+  .no-js .site-header > .wordmark { position: static; transform: none; }
+  .no-js .main-nav { position: static; display: flex; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 8px 0 14px; box-shadow: none; }
+  .no-js .nav-menu-dropdown { width: 100%; }
+  .no-js .nav-menu-panel { position: static; min-width: 0; box-shadow: none; }
+}
